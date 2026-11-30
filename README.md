@@ -5,27 +5,6 @@ arquétipos do CKM. Inclui trabalho de casa opcional (arquétipo local, uso dos 
 
 Feito com [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). O modo escuro é o predefinido.
 
-## Correr localmente
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/mkdocs serve
-```
-
-Depois abra http://127.0.0.1:8000.
-
-## Publicar no GitHub Pages
-
-1. Crie um repositório GitHub e faça push desta pasta para o ramo `main`.
-2. Em `mkdocs.yml`, defina `site_url` e `repo_url` (estão comentados com um TODO).
-3. O workflow em `.github/workflows/deploy.yml` constrói o site a cada push para `main` e
-   publica-o no ramo `gh-pages`.
-4. No repositório, vá a **Settings → Pages** e defina **Source** como *Deploy from a branch*,
-   ramo `gh-pages`, pasta `/ (root)`.
-
-O site fica disponível em `https://<seu-utilizador>.github.io/<nome-do-repo>/`.
-
 ## Estrutura
 
 ```
