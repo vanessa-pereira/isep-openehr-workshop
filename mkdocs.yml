@@ -1,0 +1,62 @@
+site_name: Triagem na Urgência – Workshop de Modelação Clínica openEHR
+site_description: Workshop de modelação openEHR com uma folha de triagem da urgência
+site_url: https://vanessa-pereira.github.io/isep-openehr-workshop
+repo_url: https://github.com/vanessa-pereira/isep-openehr-workshop
+copyright: 'Materiais do workshop licenciados sob <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'
+
+nav:
+  - Visão geral: index.md
+  - Workshop prático de modelação:
+      - Primeiros passos: getting-started.md
+      - O formulário em papel: paper-form.md
+      - Exercícios: exercises.md
+  - Para ir mais longe: para-ir-mais-longe.md
+
+theme:
+  name: material
+  language: pt
+  icon:
+    logo: material/hospital-box-outline
+  favicon: images/favicon.svg
+  features:
+    - navigation.footer
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - toc.follow
+  palette:
+    # O modo escuro é o predefinido (listado primeiro)
+    - media: "(prefers-color-scheme)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Mudar para modo claro
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Mudar para modo escuro
+
+markdown_extensions:
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css
