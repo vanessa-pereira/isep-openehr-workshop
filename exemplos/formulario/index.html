@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário clínico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Formulário <strong>clínico</strong></h1>
+      <p class="sub">Formulário gerado a partir do template openEHR guardado no EHRbase.</p>
+      <p class="nota">
+        Os formulários não fazem parte da especificação openEHR. Mas um template openEHR já tem
+        muita informação: nomes, definições, tipos de dados, unidades, intervalos de valores e
+        campos obrigatórios. Com base só nisso, é possível construir um formulário simples de
+        registo, como ponto de partida.
+      </p>
+    </header>
+
+    <!-- 1. Ligação ao servidor e carregamento do template -->
+    <section class="card">
+      <h2><span class="passo">1</span> Ligação ao EHRbase</h2>
+      <div class="grid">
+        <label class="campo span-2">Endereço do EHRbase
+          <input id="base-url" type="url" value="http://localhost:8080/ehrbase" required>
+        </label>
+        <label class="campo span-2">ID do template
+          <input id="template-id" type="text" value="Emergency triage 12345" required>
+        </label>
+        <label class="campo">Autenticação
+          <select id="auth-tipo">
+            <option value="">Sem autenticação</option>
+            <option value="basic">Utilizador e password</option>
+            <option value="bearer">Token</option>
+          </select>
+        </label>
+        <label class="campo auth basic" hidden>Utilizador
+          <input id="auth-user" type="text" autocomplete="username">
+        </label>
+        <label class="campo auth basic" hidden>Password
+          <input id="auth-pass" type="password" autocomplete="current-password">
+        </label>
+        <label class="campo auth bearer span-2" hidden>Token
+          <input id="auth-token" type="password">
+        </label>
+      </div>
+      <div class="acoes">
+        <button type="button" id="carregar" class="btn btn-primario">Carregar template</button>
+      </div>
+      <p id="estado-template" class="estado" role="status"></p>
+    </section>
+
+    <form id="triagem" novalidate hidden>
+      <!-- Template carregado -->
+      <section class="template-titulo" aria-live="polite">
+        <p class="rotulo-pequeno">Template</p>
+        <h2 id="template-nome"></h2>
+        <p id="template-descricao" class="template-descricao" hidden></p>
+        <p class="template-meta"><code id="template-codigo"></code> · <span id="template-campos"></span></p>
+      </section>
+
+      <!-- 2. Doente -->
+      <section class="card">
+        <h2><span class="passo">2</span> Doente</h2>
+        <label class="campo">EHR ID do doente
+          <input id="ehr-id" type="text" required spellcheck="false"
+                 pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                 placeholder="p. ex. 7d44b88c-4199-4bad-97dc-d78268e01398">
+          <small>O <code>ehr_id</code> criado no passo 4 da secção A.</small>
+        </label>
+      </section>
+
+      <!-- 3. Campos gerados a partir do template -->
+      <section class="card">
+        <h2><span class="passo">3</span> Dados clínicos</h2>
+        <div id="campos"></div>
+      </section>
+
+      <!-- 4. Quem regista -->
+      <section class="card">
+        <h2><span class="passo">4</span> Registo</h2>
+        <label class="campo">Nome do profissional de saúde
+          <input id="profissional" type="text" required autocomplete="name">
+          <small>Guardado como <code>composer</code> da composição. A hora é registada automaticamente.</small>
+        </label>
+      </section>
+
+      <div class="acoes">
+        <button type="button" id="ver-json" class="btn btn-secundario">Pré-visualizar JSON</button>
+        <button type="submit" class="btn btn-primario">Guardar no EHRbase</button>
+      </div>
+      <p id="estado" class="estado" role="status"></p>
+    </form>
+
+    <section id="resultado" class="card resultado" hidden></section>
+
+    <details id="json-bloco" hidden>
+      <summary>Composição FLAT</summary>
+      <pre id="json"></pre>
+    </details>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
