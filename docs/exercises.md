@@ -35,7 +35,7 @@ Associe cada item do formulário a um arquétipo do [CKM](https://ckm.openehr.or
     | SpO<sub>2</sub> (+ O<sub>2</sub>) | *Pulse oximetry* (OBSERVATION) + *Inspired oxygen* (CLUSTER) | SpO<sub>2</sub>; On air / Flow rate |
     | Frequência respiratória | *Respiration* (OBSERVATION) | Rate |
     | Intensidade da dor | *Symptom/Sign* (CLUSTER) dentro de *Story/History* (OBSERVATION) | Severity rating |
-    | Prioridade (cor) | Sem arquétipo internacional adequado. Ver [Para ir mais longe](para-ir-mais-longe.md). | – |
+    | Prioridade (cor) | Sem arquétipo internacional adequado. Ver [Explorar mais, secção C](explorar-mais.md#c-modelar-a-prioridade-de-triagem). | – |
     | Hora de chegada | Fora do âmbito da triagem: vem do sistema de admissão | – |
     | Hora da triagem / Enfermeiro | Modelo de Referência: *composer* e *context/start_time* da composição | – |
 
@@ -82,6 +82,17 @@ Adicione ao slot `content`, pela ordem do formulário:
     Sinais vitais opcionais no template; a aplicação avisa quando faltam valores, mas não bloqueia.
     Restrições obrigatórias só onde o dado tem de existir sempre.
 
+### 2.4 Exportar o OPT
+
+Depois de guardar o template, exporte-o como **Operational Template (OPT)**. O OPT é o ficheiro que
+os repositórios clínicos (CDR) openEHR, como o EHRbase, usam para validar e guardar dados.
+
+1. No Archetype Designer, com o template aberto, clique em **Export**.
+2. Escolha **Operational Template (OPT, ADL 1.4)**.
+3. Guarde o ficheiro, p. ex. `emergency_triage.opt`.
+
+Vai carregar este ficheiro no EHRbase em [Explorar mais, secção A](explorar-mais.md#a-carregar-o-template-e-guardar-composicoes-num-cdr-ehrbase).
+
 ---
 
-Quer ir mais longe? Veja [Para ir mais longe](para-ir-mais-longe.md). Para dúvidas, contacte o formador.
+Quer explorar mais? Veja [Explorar mais](explorar-mais.md). Para dúvidas, contacte o formador: [vanessa.pereira@openehr.lu](mailto:vanessa.pereira@openehr.lu).

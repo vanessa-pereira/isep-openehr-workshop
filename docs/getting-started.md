@@ -52,7 +52,7 @@ Os arquétipos e templates que criar ou importar ficam guardados como ficheiros 
 !!! tip "Problemas?"
     Se o repositório não aparecer na lista, confirme que tem o `README.md` e que autorizou o
     Archetype Designer no GitHub (**Settings → Applications → Authorized OAuth Apps**).
-    Se o problema continuar, contacte o formador.
+    Se o problema continuar, contacte o formador: [vanessa.pereira@openehr.lu](mailto:vanessa.pereira@openehr.lu).
 
 ## No início da aula
 

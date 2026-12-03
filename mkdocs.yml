@@ -6,11 +6,11 @@ copyright: 'Materiais do workshop licenciados sob <a href="https://creativecommo
 
 nav:
   - Visão geral: index.md
-  - Workshop prático de modelação:
-      - Primeiros passos: getting-started.md
-      - O formulário em papel: paper-form.md
-      - Exercícios: exercises.md
-  - Para ir mais longe: para-ir-mais-longe.md
+  - Primeiros passos: getting-started.md
+  - O formulário em papel: paper-form.md
+  - Exercícios: exercises.md
+  - Explorar mais: explorar-mais.md
+  - Referências e links: referencias.md
 
 theme:
   name: material
@@ -50,6 +50,11 @@ markdown_extensions:
   - tables
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: [docs]
+      check_paths: true
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.tasklist:

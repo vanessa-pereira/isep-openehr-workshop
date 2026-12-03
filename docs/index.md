@@ -50,8 +50,5 @@ O cenário que vai modelar nos exercícios, no final da aula.
 1. [Primeiros passos](getting-started.md): objetivos, terminologia e preparação
 2. [O formulário em papel](paper-form.md): a folha de triagem a modelar
 3. [Exercícios](exercises.md): do papel ao template
-4. [Para ir mais longe](para-ir-mais-longe.md): trabalho de casa opcional
-
-!!! info "Referências"
-    - [openEHR Clinical Knowledge Manager (CKM)](https://ckm.openehr.org/ckm/)
-    - [Clinical Content Models](https://openehr.atlassian.net/wiki/x/cQAt) (wiki openEHR)
+4. [Explorar mais](explorar-mais.md): trabalho de casa opcional
+5. [Referências e links](referencias.md)

@@ -1,7 +1,7 @@
 # Triagem na Urgência – Workshop de Modelação Clínica openEHR
 
 Workshop de modelação openEHR: uma folha de triagem em papel modelada como template, reutilizando
-arquétipos do CKM. Inclui trabalho de casa opcional (arquétipo local, uso dos dados, EHRbase).
+arquétipos do CKM. Inclui trabalho de casa opcional (EHRbase, formulário web, arquétipo local, uso dos dados).
 
 Feito com [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). O modo escuro é o predefinido.
 
@@ -13,7 +13,7 @@ docs/
   getting-started.md  Objetivos, terminologia, preparação
   paper-form.md       O formulário de triagem em papel (imprimível)
   exercises.md        Exercícios 1–2 com respostas expansíveis
-  para-ir-mais-longe.md  Trabalho de casa opcional (prioridade, dados, EHRbase)
+  explorar-mais.md  Trabalho de casa opcional (EHRbase, formulário web, prioridade, dados)
   stylesheets/extra.css
 mkdocs.yml
 ```
